@@ -34,4 +34,9 @@ export class Database {
         this.#persist()
         return data
     }
+
+    delete(table, id) {
+        this.#database[table] = this.#database[table].filter(item => item.id !== id)
+        this.#persist()
+    }
 }
